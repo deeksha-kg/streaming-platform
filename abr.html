@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<video id="video" controls muted autoplay loop width="800"></video>
+<h2 id="quality">Loading...</h2>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js"></script>
+<script>
+  const hls = new Hls({ maxBufferLength: 10, maxMaxBufferLength: 10 });
+  hls.on(Hls.Events.LEVEL_SWITCHED, (event, data) => {
+    document.getElementById('quality').textContent =
+      'Playing: ' + hls.levels[data.level].height + 'p';
+  });
+  hls.loadSource('media/vod/abr/master.m3u8');
+  hls.attachMedia(document.getElementById('video'));
+</script>
